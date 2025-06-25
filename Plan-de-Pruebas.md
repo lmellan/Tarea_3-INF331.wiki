@@ -32,3 +32,60 @@
 | TC-3.1 | Ascenso a nivel Plata               | Verificar que el nivel del cliente cambia a Plata          | Cliente con 0 puntos                  | Compras sucesivas que sumen 550 puntos              | 1. Registrar compras suficientes para alcanzar ≥ 500 puntos         | Cliente con nivel="Plata"   | Nivel del cliente actualizado a Plata |
 | TC-3.2 | Ascenso a nivel Oro                 | Verificar que el cliente asciende a nivel Oro              | Cliente con 600 puntos (nivel Plata) | Compras hasta alcanzar 1600 puntos                   | 1. Registrar compras que eleven puntos a ≥ 1500                     | Cliente con nivel="Oro"     | Nivel del cliente actualizado a Oro   |
 | TC-3.3 | Ascenso a nivel Platino            | Verificar que el cliente asciende a nivel Platino          | Cliente con 1600 puntos (nivel Oro)  | Compras hasta alcanzar 3000 puntos                   | 1. Registrar compras hasta alcanzar ≥ 3000 puntos                    | Cliente con nivel="Platino" | Nivel del cliente actualizado a Platino |
+
+
+# Supuestos 
+
+1. **Identificadores únicos y consistentes**:
+
+   * Se asume que tanto `idCliente` como `idCompra` son únicos y consistentes durante toda la ejecución del sistema.
+   * No se permiten duplicados en la creación de clientes ni de compras.
+
+2. **Estado inicial del sistema**:
+
+   * El sistema comienza sin clientes ni compras.
+   * Para los casos de prueba que requieren clientes/compras previos, se supone que ya se han creado correctamente en pasos anteriores o por una función de setup.
+
+3. **Validaciones mínimas implementadas**:
+
+   * El sistema valida que los correos tengan al menos un carácter `@`.
+   * Se espera que el sistema lance una excepción o entregue un mensaje claro ante entradas inválidas.
+
+4. **Redondeo de puntos**:
+
+   * Los puntos se calculan con división entera hacia abajo (`floor(monto/100)`) antes de aplicar el multiplicador.
+
+5. **Multiplicadores por nivel**:
+
+   * Bronce: ×1
+   * Plata: ×1.2
+   * Oro: ×1.5
+   * Platino: ×2.0
+   * Se supone que el multiplicador se aplica después del redondeo por monto.
+
+6. **Cambio de nivel automático**:
+
+   * Los niveles se actualizan automáticamente después de cada compra, en función del total de puntos acumulados.
+
+7. **Streak de compras**:
+
+   * Se considera una racha (streak) de 3 compras en un mismo día, con el mismo `idCliente`, para aplicar un bono de +10 puntos.
+   * El contador de streak se reinicia cada nuevo día.
+
+8. **Listados no modifican estado**:
+
+   * Las funciones de listar (clientes, compras) no alteran ningún estado del sistema.
+
+9. **Fechas válidas**:
+
+    * Las fechas ingresadas para compras se consideran válidas y bien formateadas (`YYYY-MM-DD`).
+
+10. **Límites de niveles de fidelidad**:
+
+   * Se considera que los umbrales son **inclusivos por abajo y exclusivos por arriba**, es decir:
+
+     * Bronce: `0 ≤ pts < 500`
+     * Plata: `500 ≤ pts < 1500`
+     * Oro: `1500 ≤ pts < 3000`
+     * Platino: `pts ≥ 3000`
+
