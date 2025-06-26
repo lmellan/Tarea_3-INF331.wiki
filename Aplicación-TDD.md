@@ -56,6 +56,36 @@ Esto permite que el test `MainTest` pueda verificar que un cliente agregado teng
 
 <img src="https://github.com/user-attachments/assets/3669a228-8c4f-4cbb-a9e6-dc4f10fb8e0e" alt="Error etapa RED" width="600" />
 
+### Caso de Prueba TC-1.2 – Agregar cliente con correo inválido
+
+Objetivo: Verificar que el sistema rechace la creación de un cliente cuando se proporciona un correo electrónico inválido (es decir, que no contiene el carácter “@”), lanzando una excepción con el mensaje correspondiente.
+
+### Estado: Red
+
+* **Implementación del test `testCrearClienteCorreoInvalido`**: Se escribe un test para validar el comportamiento esperado de la funcionalidad "Agregar Cliente" con un correo inválido. El test verifica que, al intentar crear un nuevo cliente cuyo correo no contiene el carácter `"@"`, el sistema lance una excepción de tipo `IllegalArgumentException` con el mensaje `"Correo inválido"`.
+
+<img src="https://github.com/user-attachments/assets/0f7aaa12-2ae2-4fc7-984a-90007f57db98" alt="Error etapa RED" width="600" />
+
+* **Resultado de la compilación con errores**: Esta imagen evidencia el fallo de compilación al ejecutar el test anterior.
+
+<img src="https://github.com/user-attachments/assets/c6fc7424-dfdd-4d0a-be57-a6af458032f1" alt="Error etapa RED" width="600" />
 
 
+### Estado: Green
+
+* **Implementación mínima de validación**: Implementación mínima del constructor en la clase Cliente para validar el correo electrónico (condición correo.contains("@")) y hacer que la prueba unitaria testCrearClienteCorreoInvalido pase correctamente.
+
+<img src="https://github.com/user-attachments/assets/496ba390-5f9c-4830-907f-a2985db2bdf2" alt="Error etapa RED" width="600" />
+
+* **Resultado de la compilación  sin errores**: Esta imagen evidencia el resultado exitoso de compilación al ejecutar el test anterior. 
+
+<img src="https://github.com/user-attachments/assets/f48c3ab8-88e5-428a-bfa2-9bcb5066a0a4" alt="Error etapa RED" width="600" />
+
+
+## Blue
+* **Refactor en la clase `Cliente`**: Se extrae la lógica de validación del correo a un método privado `validarCorreo`, mejorando la legibilidad y separando responsabilidades sin alterar el comportamiento del sistema.
+<img src="https://github.com/user-attachments/assets/a26f12b8-b8f6-469d-a462-8a5f347b09fb" alt="Error etapa RED" width="600" />
+
+* **Resultado de la compilación  sin errores**: Esta imagen evidencia el resultado exitoso de compilación al ejecutar el test anterior.
+<img src="https://github.com/user-attachments/assets/5913cef4-bb5b-45d7-bb89-2e411395a21a" alt="Error etapa RED" width="600" /> 
 
