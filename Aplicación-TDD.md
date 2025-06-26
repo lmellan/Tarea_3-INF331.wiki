@@ -16,6 +16,9 @@ a
 
 <img src="https://github.com/user-attachments/assets/d85c00ab-3961-47c8-934a-ec6c93f7f73e" alt="Error etapa RED" width="600" />
 
+a
+
+<img src="https://github.com/user-attachments/assets/15c56b33-7ca3-4a2a-ac12-7fbe7b5f6a4c" alt="Error etapa RED" width="600" />
 
 
 
