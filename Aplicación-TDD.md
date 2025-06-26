@@ -93,7 +93,7 @@ Objetivo: Verificar que el sistema rechace la creación de un cliente cuando se 
 
 ## 2. Registro de Compras 
 
-### Caso de Prueba TC-2.1 – Agregar Cliente Válido
+### Caso de Prueba TC-2.1 – Registrar compra válida (Bronce)  
 
 Objetivo: Verificar que un cliente con nivel Bronce reciba correctamente los puntos correspondientes al registrar una compra, aplicando el multiplicador base (×1.0).
 
@@ -120,7 +120,7 @@ Objetivo: Verificar que un cliente con nivel Bronce reciba correctamente los pun
 
 <img src="https://github.com/user-attachments/assets/2489a751-5143-4662-b93d-1d8155c44093" alt="Error etapa RED" width="600" />
 
-* **Clase `CompraServices`**: Se muestra el repositorio `CompraServices`. Se muestra la clase `CompraServices`, que contiene la lógica mínima para que el test funcione. Se asignan directamente 8 puntos al cliente y se registra la compra en el repositorio. No se calcula el puntaje de forma general todavía, ya que el foco de esta etapa es simplemente que el test se ejecute con éxito.
+* **Clase `CompraServices`**: Se muestra la clase `CompraServices`, que contiene la lógica mínima para que el test funcione. Se asignan directamente 8 puntos al cliente y se registra la compra en el repositorio. No se calcula el puntaje de forma general todavía, ya que el foco de esta etapa es simplemente que el test se ejecute con éxito.
 
 <img src="https://github.com/user-attachments/assets/c51493e7-17c5-46b6-bdcc-4081fcbd92d4" alt="Error etapa RED" width="600" />
 
@@ -146,3 +146,43 @@ Objetivo: Verificar que un cliente con nivel Bronce reciba correctamente los pun
 <img src="https://github.com/user-attachments/assets/304cb359-4f69-48e2-b1cf-d47483abd774" alt="Error etapa RED" width="600" />
 
 
+
+### Caso de Prueba TC-2.2 – Registrar compra válida (Plata)
+
+**Objetivo**: Verificar que un cliente con nivel Plata reciba correctamente los puntos correspondientes al registrar una compra, aplicando el multiplicador de nivel Plata (×1.2).
+
+
+### Estado: Red
+
+* **Implementación del test `testRegistrarCompraClientePlata`**: Se escribe un test para validar que un cliente Plata reciba **12 puntos** al registrar una compra de **\$1000**. El test utiliza un cliente creado manualmente con 600 puntos iniciales (nivel Plata) y ejecuta la lógica de registro de compras a través de la clase `CompraServices`.
+
+<img src="https://github.com/user-attachments/assets/397dfd1a-00bd-4128-a72a-fadb51709150" alt="Prueba etapa RED" width="600" />
+
+* **Resultado de la compilación con errores**: Esta imagen evidencia el fallo de compilación al ejecutar el test anterior. El error se debe a la inexistencia o comportamiento incorrecto en la lógica de multiplicadores para niveles de cliente, que aún no ha sido implementada.
+
+<img src="https://github.com/user-attachments/assets/64af1424-76bd-4763-9fbc-28e5af41b487" alt="Prueba etapa RED" width="600" />
+
+### Estado: Green
+
+* **Clase `CompraServices`**: Se muestra la clase `CompraServices`, que se modificó para incluir una condición mínima que otorga un 20% adicional de puntos si el cliente tiene al menos 500 puntos (nivel Plata). Esto permite que el test `testRegistrarCompraClientePlata` pase exitosamente.
+
+<img src="https://github.com/user-attachments/assets/cff3ed4c-d04b-4462-a45c-d82c58489cfc" alt="Error etapa RED" width="600" />
+
+* **Resultado de la compilación sin errores**: Esta imagen evidencia el resultado exitoso de compilación al ejecutar el test anterior. La lógica cumple con los valores esperados y el test finaliza sin errores.
+
+<img src="https://github.com/user-attachments/assets/6e777e37-2f5d-4b88-aaac-fd0bd1de774a" alt="Error etapa RED" width="600" />
+
+
+### Estado: Blue
+
+* **Refactor clase `Cliente`**: Se añade el método `getMultiplicadorNivel()` que encapsula la lógica de niveles (Bronce, Plata, Oro). Esto permite que la lógica de cálculo de puntos esté centralizada y pueda escalar fácilmente.
+
+<img src="https://github.com/user-attachments/assets/67d98eec-a4c7-426a-b258-a6fc0d9e7294" alt="Error etapa RED" width="600" />
+
+* **Refactor en `CompraServices`**: En el servicio `registrarCompra` se reemplaza la lógica condicional directa por una llamada al método `cliente.getMultiplicadorNivel()`. Esto mejora la mantenibilidad y separa responsabilidades.
+
+<img src="https://github.com/user-attachments/assets/fe791015-f16a-4d04-8f85-c46b43a63b4b" alt="Error etapa RED" width="600" />
+
+* **Resultado de la Ejecución de Tests**: La salida del build muestra que el test `testRegistrarCompraClientePlata` se ejecuta exitosamente. No hay errores ni fallos, y la compilación finaliza correctamente. Esto confirma que el código refactorizado preserva el comportamiento validado en la etapa Green.
+
+<img src="https://github.com/user-attachments/assets/6e777e37-2f5d-4b88-aaac-fd0bd1de774a" alt="Error etapa RED" width="600" />
