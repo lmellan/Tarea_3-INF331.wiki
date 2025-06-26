@@ -89,3 +89,60 @@ Objetivo: Verificar que el sistema rechace la creación de un cliente cuando se 
 * **Resultado de la compilación  sin errores**: Esta imagen evidencia el resultado exitoso de compilación al ejecutar el test anterior.
 <img src="https://github.com/user-attachments/assets/5913cef4-bb5b-45d7-bb89-2e411395a21a" alt="Error etapa RED" width="600" /> 
 
+
+
+## 2. Registro de Compras 
+
+### Caso de Prueba TC-2.1 – Agregar Cliente Válido
+
+Objetivo: Verificar que un cliente con nivel Bronce reciba correctamente los puntos correspondientes al registrar una compra, aplicando el multiplicador base (×1.0).
+
+### Estado: Red
+
+* **Implementación del test `testRegistrarCompraClienteBronce`**: Se escribe un test para validar que un cliente Bronce reciba 8 puntos al registrar una compra de $850. El test utiliza un cliente creado manualmente y ejecuta la lógica de registro de compras a través de la clase `RegistroCompraService`.
+
+<img src="https://github.com/user-attachments/assets/4075195f-3699-4c15-b521-b9eaf13ec71f" alt="Prueba etapa RED" width="600" />
+
+
+* **Resultado de la compilación con errores**: Esta imagen evidencia el fallo de compilación al ejecutar el test anterior. El error se debe a la inexistencia de las clases Compra y RegistroCompraService en el sistema, que aún no han sido implementadas.
+
+<img src="https://github.com/user-attachments/assets/4efd4de6-b533-42c3-b2bb-27eab4f9cd65" alt="Prueba etapa RED" width="600" />
+
+
+### Estado: Green
+
+* **Clase `Compra`**: Esta imagen muestra la implementación de la clase `Compra`, que contiene los atributos necesarios para registrar una compra: `idCompra`, `idCliente`, `monto` y `fecha`. Incluye un constructor para inicializar estos valores y métodos get para acceder a ellos. Esto permite usar la clase en los tests sin lanzar errores de compilación ni lógica.
+
+<img src="https://github.com/user-attachments/assets/ddb9bbe5-90e2-4da4-a10d-f8b9efccb419" alt="Error etapa RED" width="600" />
+
+
+* **Clase `CompraRepository`**: Se muestra el repositorio `CompraRepository`. En esta etapa, la implementación aún no almacena datos de manera real, simplemente se guarda la compra en un HashMap usando un ID fijo (`“C1”`) para cumplir con lo mínimo necesario del test.
+
+<img src="https://github.com/user-attachments/assets/2489a751-5143-4662-b93d-1d8155c44093" alt="Error etapa RED" width="600" />
+
+* **Clase `CompraServices`**: Se muestra el repositorio `CompraServices`. Se muestra la clase `CompraServices`, que contiene la lógica mínima para que el test funcione. Se asignan directamente 8 puntos al cliente y se registra la compra en el repositorio. No se calcula el puntaje de forma general todavía, ya que el foco de esta etapa es simplemente que el test se ejecute con éxito.
+
+<img src="https://github.com/user-attachments/assets/c51493e7-17c5-46b6-bdcc-4081fcbd92d4" alt="Error etapa RED" width="600" />
+
+* **Resultado de la compilación  sin errores**: Esta imagen evidencia el resultado exitoso de compilación al ejecutar el test anterior. 
+
+<img src="https://github.com/user-attachments/assets/304cb359-4f69-48e2-b1cf-d47483abd774" alt="Error etapa RED" width="600" />
+
+
+
+### Estado: Blue
+* **Refactor en `CompraRepository`**: El método `registrarCompra` ahora sí almacena la compra usando su idCompra real en lugar de un valor fijo ("C1"), lo que permite manejar múltiples compras distintas.
+
+<img src="https://github.com/user-attachments/assets/c8541c91-3006-4597-a2cc-33e9f1b370b0" alt="Error etapa RED" width="600" />
+
+* **Refactor en `CompraServices`**: En el servicio `registrarCompra` se reemplaza la asignación fija de puntos por un cálculo dinámico, usando la fórmula real de conversión. Esto prepara la lógica para adaptarse a futuros niveles como Plata u Oro sin modificar este bloque nuevamente.
+
+<img src="https://github.com/user-attachments/assets/a0866ed1-78eb-4985-a778-a7f8e77a42df" alt="Error etapa RED" width="600" />
+
+
+
+* **Resultado de la Ejecución de Tests**: La salida del build muestra que el test `testRegistrarCompraClienteBronce` se ejecuta exitosamente. No hay errores ni fallos, y la compilación finaliza correctamente. Esto confirma que el código refactorizado preserva el comportamiento validado en la etapa Green.
+
+<img src="https://github.com/user-attachments/assets/304cb359-4f69-48e2-b1cf-d47483abd774" alt="Error etapa RED" width="600" />
+
+
