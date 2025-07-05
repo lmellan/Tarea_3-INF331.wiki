@@ -5,3 +5,9 @@
 ![image](https://github.com/user-attachments/assets/10d1c981-e9a3-44b8-9bf1-bb8a7e575d49)
 ![image](https://github.com/user-attachments/assets/7686192e-650e-480d-82dc-d84ef15b8349)
 
+* se excluye el archivo princiapl main
+![image](https://github.com/user-attachments/assets/28f451eb-a367-4dfe-b9dc-cd1c72bcb8db)
+![image](https://github.com/user-attachments/assets/3abde68b-9be1-4bdf-9635-2550147f651a)
+![image](https://github.com/user-attachments/assets/781b7643-8580-40e4-9722-95c2baafd28d)
+
+
