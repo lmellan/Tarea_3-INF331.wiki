@@ -1,4 +1,4 @@
-# Wiki - Sistema de Fiabilidad
+# Wiki - Tarjeta de Fidelidad Gamificada
 
 * [Requerimientos](https://github.com/lmellan/Tarea_3-INF331/wiki/Requerimientos) 
 
