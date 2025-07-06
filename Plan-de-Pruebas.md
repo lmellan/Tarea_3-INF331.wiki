@@ -27,29 +27,65 @@
 
 ## 3. Gestión de Niveles
 
-| ID     | Nombre del Caso                     | Objetivo                                                   | Precondiciones                        | Entradas                                            | Pasos                                                                 | Resultado Esperado         | Postcondiciones                        |
-|--------|-------------------------------------|------------------------------------------------------------|---------------------------------------|-----------------------------------------------------|----------------------------------------------------------------------|-----------------------------|----------------------------------------|
-| TC-3.1 | Ascenso a nivel Plata               | Verificar que el nivel del cliente cambia a Plata          | Cliente con 0 puntos                  | Compras sucesivas que sumen 550 puntos              | 1. Registrar compras suficientes para alcanzar ≥ 500 puntos         | Cliente con nivel="Plata"   | Nivel del cliente actualizado a Plata |
-| TC-3.2 | Ascenso a nivel Oro                 | Verificar que el cliente asciende a nivel Oro              | Cliente con 600 puntos (nivel Plata) | Compras hasta alcanzar 1600 puntos                   | 1. Registrar compras que eleven puntos a ≥ 1500                     | Cliente con nivel="Oro"     | Nivel del cliente actualizado a Oro   |
-| TC-3.3 | Ascenso a nivel Platino            | Verificar que el cliente asciende a nivel Platino          | Cliente con 1600 puntos (nivel Oro)  | Compras hasta alcanzar 3000 puntos                   | 1. Registrar compras hasta alcanzar ≥ 3000 puntos                    | Cliente con nivel="Platino" | Nivel del cliente actualizado a Platino |
+| ID     | Nombre del Caso               | Objetivo                                                   | Precondiciones          | Entradas                   | Pasos                                                             | Resultado Esperado          | Postcondiciones                          |
+|--------|-------------------------------|------------------------------------------------------------|--------------------------|----------------------------|-------------------------------------------------------------------|-----------------------------|-------------------------------------------|
+| TC-3.1 | Ascenso a nivel Plata         | Verificar ascenso automático a Plata en el límite exacto   | Cliente con 499 puntos   | Compra que otorga ≥1 punto | Registrar compra que suba puntos a ≥500                           | Nivel actualizado a Plata   | Cliente en nivel Plata                    |
+| TC-3.2 | Ascenso a nivel Oro           | Verificar ascenso automático a Oro en el límite exacto     | Cliente con 1499 puntos  | Compra que otorga ≥1 punto | Registrar compra que suba puntos a ≥1500                          | Nivel actualizado a Oro     | Cliente en nivel Oro                      |
+| TC-3.3 | Ascenso a nivel Platino       | Verificar ascenso automático a Platino en el límite exacto | Cliente con 2999 puntos  | Compra que otorga ≥1 punto | Registrar compra que suba puntos a ≥3000                          | Nivel actualizado a Platino | Cliente en nivel Platino                  |
+
+
+
+
+
+# Justificación de las Pruebas Seleccionadas
+
+## 1. Gestión de Clientes (TC-1.1 a TC-1.5)
+
+Estas pruebas cubren completamente el **CRUD requerido** para la gestión de clientes y la validación de correos:
+
+* **TC-1.1**: Asegura que un cliente válido se registre correctamente, con valores iniciales coherentes.
+* **TC-1.2**: Verifica que el sistema rechace correos inválidos, cumpliendo la restricción del enunciado.
+* **TC-1.3**: Confirma que es posible actualizar la información de un cliente existente.
+* **TC-1.4**: Garantiza que un cliente pueda eliminarse sin quedar accesible.
+* **TC-1.5**: Valida que el listado de clientes sea correcto, útil para confirmar integridad del sistema.
+
+Estas pruebas son fundamentales para garantizar la **integridad de los datos** y una base sólida del sistema.
+
+
+## 2. Registro de Compras (TC-2.1 a TC-2.7)
+
+Estas pruebas aseguran que el sistema otorgue puntos correctamente según reglas del negocio, maneje excepciones, y registre el historial:
+
+* **TC-2.1 a TC-2.4**: Verifican el cálculo correcto de puntos con distintos multiplicadores según nivel (Bronce a Platino).
+* **TC-2.5**: Prueba el bono por racha de 3 compras el mismo día, cumpliendo con la bonificación especial.
+* **TC-2.6**: Asegura que no se puedan registrar compras con IDs de clientes inexistentes.
+* **TC-2.7**: Confirma que el listado de compras funcione correctamente, requisito del historial.
+
+Estas pruebas permiten validar la **lógica de acumulación, reglas especiales** y **robustez del sistema** ante entradas inválidas.
+
+
+## 3. Gestión de Niveles (TC-3.1 a TC-3.3 + TC-3.4)
+
+Estas pruebas se enfocan en los **umbrales críticos** de cambio de nivel y su impacto en el sistema:
+
+* **TC-3.1 a TC-3.3**: Verifican el ascenso automático exacto a Plata, Oro y Platino justo al alcanzar el umbral de puntos.
+
+Son importantes para validar la **transición entre niveles** y que el sistema aplique correctamente los beneficios sin errores.
 
 
 # Supuestos 
 
 1. **Identificadores únicos y consistentes**:
 
-   * Se asume que tanto `idCliente` como `idCompra` son únicos y consistentes durante toda la ejecución del sistema.
-   * No se permiten duplicados en la creación de clientes ni de compras.
+   * Se asume que tanto `idCliente` como `idCompra` deben ser únicos y consistentes durante toda la ejecución del sistema.
 
 2. **Estado inicial del sistema**:
 
    * El sistema comienza sin clientes ni compras.
-   * Para los casos de prueba que requieren clientes/compras previos, se supone que ya se han creado correctamente en pasos anteriores o por una función de setup.
 
 3. **Validaciones mínimas implementadas**:
 
    * El sistema valida que los correos tengan al menos un carácter `@`.
-   * Se espera que el sistema lance una excepción o entregue un mensaje claro ante entradas inválidas.
 
 4. **Redondeo de puntos**:
 
@@ -70,22 +106,10 @@
 7. **Streak de compras**:
 
    * Se considera una racha (streak) de 3 compras en un mismo día, con el mismo `idCliente`, para aplicar un bono de +10 puntos.
-   * El contador de streak se reinicia cada nuevo día.
+   * El contador de streak se reinicia cada nuevo día, es decir, cuando se agregan 3 compras nuevas en una misma fecha diferente.
 
-8. **Listados no modifican estado**:
-
-   * Las funciones de listar (clientes, compras) no alteran ningún estado del sistema.
-
-9. **Fechas válidas**:
+8. **Fechas válidas**:
 
     * Las fechas ingresadas para compras se consideran válidas y bien formateadas (`YYYY-MM-DD`).
 
-10. **Límites de niveles de fidelidad**:
-
-   * Se considera que los umbrales son **inclusivos por abajo y exclusivos por arriba**, es decir:
-
-     * Bronce: `0 ≤ pts < 500`
-     * Plata: `500 ≤ pts < 1500`
-     * Oro: `1500 ≤ pts < 3000`
-     * Platino: `pts ≥ 3000`
 
