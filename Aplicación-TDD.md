@@ -1,6 +1,6 @@
 # Ciclo TDD: Red → Green → Refactor
 
-En esta sección se muestra el enfoque **Test-Driven Development (TDD)** aplicado al desarrollo del sistema de fidelización. El proceso sigue tres fases:
+En esta sección se muestra el enfoque **Test-Driven Development (TDD)** aplicado al desarrollo del sistema de fidelización a partir de algunos casos de prueba. El proceso sigue tres fases:
 
 1. **Red**: Escribimos una prueba que falla porque la funcionalidad aún no existe.
 2. **Green**: Implementamos el código mínimo necesario para que la prueba pase.
