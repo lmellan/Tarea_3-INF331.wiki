@@ -1,4 +1,4 @@
-# Wiki Tarea_2-INF331
+# Wiki - Sistema de Fiabilidad
 
 * [Requerimientos](https://github.com/lmellan/Tarea_3-INF331/wiki/Requerimientos) 
 
