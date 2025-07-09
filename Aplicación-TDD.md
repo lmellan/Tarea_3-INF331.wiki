@@ -1,6 +1,6 @@
 # Ciclo TDD: Red → Green → Refactor
 
-En esta sección se muestra el enfoque **Test-Driven Development (TDD)** aplicado al desarrollo del sistema de fidelización a partir de algunos casos de prueba con el fin de evidenciar dicha metodologiía aplicada. El proceso sigue tres fases:
+En esta sección se muestra el enfoque **Test-Driven Development (TDD)** aplicado al desarrollo del sistema de fidelización para **algunas pruebas** con el fin de evidenciar dicha metodologiía aplicada. El proceso sigue tres fases:
 
 1. **Red**: Escribimos una prueba que falla porque la funcionalidad aún no existe.
 2. **Green**: Implementamos el código mínimo necesario para que la prueba pase.
@@ -186,3 +186,56 @@ Objetivo: Verificar que un cliente con nivel Bronce reciba correctamente los pun
 * **Resultado de la Ejecución de Tests**: La salida del build muestra que el test `testRegistrarCompraClientePlata` se ejecuta exitosamente. No hay errores ni fallos, y la compilación finaliza correctamente. Esto confirma que el código refactorizado preserva el comportamiento validado en la etapa Green.
 
 <img src="https://github.com/user-attachments/assets/6e777e37-2f5d-4b88-aaac-fd0bd1de774a" alt="Error etapa RED" width="600" />
+
+
+
+### Caso de Prueba TC-2.8 – Eliminar compra existente
+
+**Objetivo:** Verificar que el sistema elimine correctamente una compra del repositorio general y del historial de compras del cliente correspondiente, utilizando el método `eliminarCompra(int idCompra)`.
+
+
+### Estado: Red
+
+* **Implementación del test `eliminarCompra_existente_eliminaCorrectamente`**: Se escribe un test para validar que al registrar y luego eliminar una compra, dicha compra desaparezca del repositorio global (`CompraRepository`) y también del historial de compras del cliente (`Cliente.getHistorialCompras()`).
+
+<img src="https://github.com/user-attachments/assets/d1bd13a8-bd94-4a41-8bfc-14a6e46a10fe" alt="Prueba etapa RED" width="600" />
+
+* **Resultado de la compilación con errores**: Esta imagen muestra el fallo de compilación al ejecutar el test. El error indica que el método `eliminarCompra` aún no existe en la clase `CompraServices`, lo que impide compilar el proyecto.
+
+<img src="https://github.com/user-attachments/assets/6f02d929-c61c-4b96-880e-e87c9db6c94d" alt="Error etapa RED" width="600" />
+
+
+### Estado: Green
+
+* **Clase `CompraServices` (implementación mínima)**: Se implementa la lógica mínima para que el test pase. Se recorre y elimina todo el contenido del repositorio de compras sin verificar el ID. Luego, se eliminan todas las compras de todos los clientes. Esta versión no es correcta, pero permite que el test pase.
+
+<img src="https://github.com/user-attachments/assets/54047009-84ac-4299-ade7-2b3a4c7b30d7" alt="CompraServices etapa GREEN" width="600" />
+
+* **Clase `CompraRepository`**: Se incorpora el método `eliminarCompra(int idCompra)`, que remueve la compra correspondiente del `HashMap` usando su ID. Esto es esencial para que la prueba compile.
+
+<img src="https://github.com/user-attachments/assets/0ca9a699-edc7-4544-8873-0c812421dbdd" alt="CompraRepository etapa GREEN" width="600" />
+
+* **Clase `Cliente`**: Se incorpora el método `getHistorialCompras()` que retorna la lista de compras del cliente. Esto permite borrar su historial desde otras clases sin acceder directamente a atributos privados.
+
+<img src="https://github.com/user-attachments/assets/fd5e2c2b-5efb-44f7-9f9e-5bad6f1971d8" alt="Cliente etapa GREEN" width="600" />
+
+* **Resultado de la compilación sin errores**: El test `eliminarCompra_existente_eliminaCorrectamente` se ejecuta exitosamente tras la implementación mínima. Esto valida que la eliminación masiva es suficiente para que el test pase.
+
+<img src="https://github.com/user-attachments/assets/85dc4579-78ec-40df-957e-0930e5b9b851" alt="Éxito etapa GREEN" width="600" />
+
+
+
+### Estado: Blue
+
+* **Refactor en `CompraServices`**: Se mejora la implementación para que solo se elimine la compra específica usando su ID. Luego se busca al cliente correspondiente, y solo se elimina esa compra de su historial personal, manteniendo el resto de los datos intactos.
+
+<img src="https://github.com/user-attachments/assets/256d3a17-4f43-459d-806a-5fa2b02afb1b" alt="CompraServices etapa REFACTOR" width="600" />
+
+* **Refactor en `Cliente`**: Se incorpora el método `eliminarCompra(Compra compra)` en la clase `Cliente`, encapsulando la lógica para eliminar una compra específica del historial, en lugar de vaciarlo completamente como se hacía en GREEN.
+
+<img src="https://github.com/user-attachments/assets/c1a6e1d5-5842-498c-a70a-0f538366d512" alt="Cliente.java refactor" width="600" />
+
+* **Resultado de la ejecución de tests**: El test `eliminarCompra_existente_eliminaCorrectamente` se ejecuta exitosamente tras el refactor. El comportamiento esperado se mantiene, pero ahora la lógica es precisa, reutilizable y respetuosa de la estructura del modelo de datos.
+
+<img src="https://github.com/user-attachments/assets/218549c8-8c97-474c-b70b-770e238d1966" alt="Éxito etapa BLUE" width="600" />
+
