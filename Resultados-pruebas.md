@@ -19,6 +19,13 @@ BUILD SUCCESS
 
 ![image](https://github.com/user-attachments/assets/0797274f-ca2c-4302-9da0-4ea2bcb223e2)
 
+
+Los resultados de las pruebas son bastantes buenos dado que indican que el sistema está funcionando como se espera. Se validaron todos los escenarios importantes, desde registrar clientes y calcular puntos, hasta manejar casos límite como eliminar compras o tratar con IDs inválidos.
+
+Este proceso no solo ayudó a encontrar errores a tiempo, sino que también  obligó a pensar mejor cómo estructurar el código y las reglas del negocio. Implementar TDD fue importante para lograrlo: permitió  mantener el sistema claro y ordenado.
+
+
+
 <h2>Cómo ejecutar las pruebas</h2>
 <p>Desde la raíz del proyecto, puedes correr todas las pruebas con:</p>
 <pre><code class="language-bash">mvn test
