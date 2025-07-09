@@ -7,3 +7,5 @@
 * [Aplicación TDD](https://github.com/lmellan/Tarea_3-INF331/wiki/Aplicaci%C3%B3n-TDD)
 
 * [SonarQube](https://github.com/lmellan/Tarea_3-INF331/wiki/SonarQube) 
+
+* [Resultados de Pruebas](https://github.com/lmellan/Tarea_3-INF331/wiki/Resultados-pruebas)
